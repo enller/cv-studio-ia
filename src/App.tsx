@@ -11,6 +11,7 @@ import {
   SAMPLE_SCRATCH_NOTES,
 } from './data/samples';
 import { CvData, GenerationMode } from './types/cv';
+import { generateCvWithGemini } from './services/geminiCv';
 import { downloadCvAsWordDoc, openPrintWindow } from './utils/cvExport';
 
 function serializeCvToPlainText(cv: CvData): string {
@@ -161,51 +162,21 @@ export default function App() {
     setIsLoading(true);
 
     try {
-      const payload = JSON.stringify({
+      const data = await generateCvWithGemini({
         mode,
         rawNotes: mode === 'scratch' ? rawNotes : undefined,
         currentCv: mode === 'tailor' ? currentCv : undefined,
         jobOffer: mode === 'tailor' ? jobOffer : undefined,
       });
 
-      let response: globalThis.Response;
-      try {
-        response = await fetch('/api/cv/generate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: payload,
-        });
-      } catch {
-        // Reintento breve por si el servidor estaba reiniciando o hubo un corte momentáneo
-        await new Promise((resolve) => setTimeout(resolve, 900));
-        response = await fetch('/api/cv/generate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: payload,
-        });
-      }
-
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data?.error || 'No se pudo generar el currículum.');
-      }
-
-      if (!data?.cv) {
-        throw new Error('La respuesta no contiene un currículum válido.');
-      }
-
       setPendingCv(data.cv);
-      setInterviewTip(
-        typeof data.interviewTip === 'string' && data.interviewTip.trim().length > 0
-          ? data.interviewTip.trim()
-          : 'Prepara dos ejemplos concretos con métricas medibles de tus proyectos recientes para destacar en la entrevista.'
-      );
+      setInterviewTip(data.interviewTip);
     } catch (err: unknown) {
       const rawMessage = err instanceof Error ? err.message : '';
       const message =
         rawMessage === 'Failed to fetch' || rawMessage.toLowerCase().includes('networkerror')
-          ? 'No se pudo conectar con el servidor de la aplicación. Recarga la página e inténtalo de nuevo.'
-          : rawMessage || 'Ocurrió un error inesperado al conectar con el servidor.';
+          ? 'No se pudo conectar con la API de Gemini. Verifica tu conexión a internet e inténtalo de nuevo.'
+          : rawMessage || 'Ocurrió un error inesperado al generar el currículum.';
       setModalError(message);
       setError(message);
     } finally {
