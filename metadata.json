@@ -1,0 +1,6 @@
+{
+  "name": "CV Studio IA",
+  "description": "Crea y adapta currículums optimizados para sistemas ATS con inteligencia artificial, edición directa en hoja y exportación a PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
