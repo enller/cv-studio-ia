@@ -41,7 +41,7 @@ export function CvFormPanel({
   return (
     <section
       aria-label="Generador de currículum"
-      className="w-full min-w-0 bg-white rounded-xl border border-slate-200 shadow-xs p-4 sm:p-6"
+      className="w-full min-w-0 flex-1 flex flex-col bg-white rounded-xl border border-slate-200 shadow-xs p-4 sm:p-6"
     >
       {/* Pestañas del formulario */}
       <div
@@ -81,7 +81,7 @@ export function CvFormPanel({
       </div>
 
       {/* Formulario activo */}
-      <form onSubmit={onGenerate} className="mt-5 space-y-4">
+      <form onSubmit={onGenerate} className="mt-5 flex-1 flex flex-col gap-4">
         <div className="flex items-center justify-between gap-2">
           <p className="text-xs text-slate-500">
             {mode === 'scratch'
@@ -113,7 +113,7 @@ export function CvFormPanel({
         </div>
 
         {mode === 'scratch' ? (
-          <div>
+          <div className="flex-1 flex flex-col">
             <label
               htmlFor="raw-notes-input"
               className="block text-sm font-medium text-slate-800 mb-1.5"
@@ -122,17 +122,17 @@ export function CvFormPanel({
             </label>
             <textarea
               id="raw-notes-input"
-              rows={13}
+              rows={12}
               value={rawNotes}
               onChange={(e) => onRawNotesChange(e.target.value)}
               disabled={isLoading}
               placeholder="Ej. Nombre completo, ciudad, email, teléfono, LinkedIn, puesto objetivo, empresas donde trabajaste con fechas y logros concretos, estudios, certificaciones, herramientas e idiomas..."
-              className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 leading-relaxed transition-colors focus:bg-white focus:border-[#4f46e5] focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/15 disabled:opacity-60 resize-y"
+              className="w-full flex-1 min-h-[260px] rounded-lg border border-slate-200 bg-slate-50/50 px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 leading-relaxed transition-colors focus:bg-white focus:border-[#4f46e5] focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/15 disabled:opacity-60 resize-y"
             />
           </div>
         ) : (
-          <div className="space-y-4">
-            <div>
+          <div className="flex-1 flex flex-col gap-4">
+            <div className="flex-1 flex flex-col">
               <label
                 htmlFor="current-cv-input"
                 className="block text-sm font-medium text-slate-800 mb-1.5"
@@ -146,11 +146,11 @@ export function CvFormPanel({
                 onChange={(e) => onCurrentCvChange(e.target.value)}
                 disabled={isLoading}
                 placeholder="Pega aquí el texto completo de tu currículum actual..."
-                className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 leading-relaxed transition-colors focus:bg-white focus:border-[#4f46e5] focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/15 disabled:opacity-60 resize-y"
+                className="w-full flex-1 min-h-[160px] rounded-lg border border-slate-200 bg-slate-50/50 px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 leading-relaxed transition-colors focus:bg-white focus:border-[#4f46e5] focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/15 disabled:opacity-60 resize-y"
               />
             </div>
 
-            <div>
+            <div className="flex-1 flex flex-col">
               <label
                 htmlFor="job-offer-input"
                 className="block text-sm font-medium text-slate-800 mb-1.5"
@@ -164,7 +164,7 @@ export function CvFormPanel({
                 onChange={(e) => onJobOfferChange(e.target.value)}
                 disabled={isLoading}
                 placeholder="Pega aquí los requisitos, responsabilidades y descripción de la vacante..."
-                className="w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 leading-relaxed transition-colors focus:bg-white focus:border-[#4f46e5] focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/15 disabled:opacity-60 resize-y"
+                className="w-full flex-1 min-h-[160px] rounded-lg border border-slate-200 bg-slate-50/50 px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 leading-relaxed transition-colors focus:bg-white focus:border-[#4f46e5] focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/15 disabled:opacity-60 resize-y"
               />
             </div>
           </div>

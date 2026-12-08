@@ -3,7 +3,6 @@ import { Check, Copy, Download, Printer, RotateCcw, Share2 } from 'lucide-react'
 import { CvFormPanel } from './components/CvFormPanel';
 import { CvSheet } from './components/CvSheet';
 import { GenerationModal } from './components/GenerationModal';
-import { HtmlComment } from './components/HtmlComment';
 import {
   DEFAULT_CV,
   SAMPLE_CURRENT_CV,
@@ -320,11 +319,11 @@ export default function App() {
         </div>
       </header>
 
-      {/* Workspace de dos columnas (apilado en móvil, 2 columnas en escritorio) */}
+      {/* Workspace de dos columnas (apilado en móvil, 2 columnas equilibradas en escritorio) */}
       <main className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start">
-          {/* Columna izquierda: Formularios + Banner inferior Monetag */}
-          <div className="lg:col-span-5 lg:sticky lg:top-6 space-y-4 no-print min-w-0">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start lg:items-stretch">
+          {/* Columna izquierda: Formularios */}
+          <div className="lg:col-span-5 no-print min-w-0 flex flex-col">
             <CvFormPanel
               mode={mode}
               onModeChange={handleModeChange}
@@ -340,21 +339,10 @@ export default function App() {
               isLoading={isLoading}
               error={error}
             />
-
-            {/* <!-- BANNER INFERIOR MONETAG --> */}
-            <div
-              id="monetag-bottom-banner"
-              className="w-full min-h-[90px] rounded-xl border border-dashed border-slate-300 bg-white px-4 py-3 flex items-center justify-center text-center"
-            >
-              <HtmlComment text="BANNER INFERIOR MONETAG" />
-              <span className="text-xs font-medium text-slate-400">
-                Banner horizontal inferior reservado para Monetag
-              </span>
-            </div>
           </div>
 
           {/* Columna derecha: Barra de acciones + Hoja editable */}
-          <div className="lg:col-span-7 print-container min-w-0">
+          <div className="lg:col-span-7 print-container min-w-0 flex flex-col">
             {/* Barra de acciones encima de la hoja */}
             <div className="no-print mb-3.5 flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-3">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

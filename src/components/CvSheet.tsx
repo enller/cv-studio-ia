@@ -18,7 +18,7 @@ export function CvSheet({ cv, generationKey, sheetRef, onUserEdit }: CvSheetProp
       onInput={onUserEdit}
       spellCheck={true}
       aria-label="Hoja de currículum editable"
-      className="cv-sheet-editable print-sheet w-full min-w-0 bg-white rounded-xl border border-slate-200 shadow-xs p-5 md:p-11 text-slate-800 break-words transition-colors focus:border-indigo-300 focus:ring-2 focus:ring-indigo-600/15"
+      className="cv-sheet-editable print-sheet w-full flex-1 min-w-0 bg-white rounded-xl border border-slate-200 shadow-xs p-5 md:p-11 text-slate-800 break-words transition-colors focus:border-indigo-300 focus:ring-2 focus:ring-indigo-600/15"
     >
       {/* Cabecera: Nombre, Titular y Contacto */}
       <header className="pb-5 border-b border-slate-200">
